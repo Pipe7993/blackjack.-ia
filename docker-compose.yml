@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    ports:
+      - "8554:8554"   
+      - "1935:1935"   
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml
+    command: /mediamtx.yml
+
+  blackjack-detector:
+    build: .
+    container_name: blackjack-detector
+    depends_on:
+      - mediamtx
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    environment:
+      - RTSP_URL=rtsp://mediamtx:8554/blackjack
