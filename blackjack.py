@@ -58,7 +58,6 @@ def contar_cartas(result):
     conteo_acumulado += conteo_frame
     return cartas, conteo_frame, conteo_acumulado
 
-# ================= TRANSMISION =================
 def generate_frames():
     cap = cv2.VideoCapture(RTSP_URL)
     cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
